@@ -62,6 +62,30 @@ class Student(models.Model):
     )
 
     good_student = models.BooleanField(default=True)
+    
+    # Establish a many-to-many relationship with Subject
+    subjects = models.ManyToManyField(
+        "subject_app.Subject",
+        related_name="students"
+    )
+    # Add a subject to the student's schedule
+    def add_subject(self, subject_id):
+        if self.subjects.count() >= 7:
+            raise ValidationError(
+             "This students class schedule is full!"
+        )
+
+    self.subjects.add(subject_id)
+
+
+    # Remove a subject from the student's schedule
+    def remove_subject(self, subject_id):
+        if self.subjects.count() == 0:
+            raise ValidationError(
+                "This students class schedule is empty!"
+            )
+
+    self.subjects.remove(subject_id)
 
     # Returns student information as a string
     def __str__(self):
