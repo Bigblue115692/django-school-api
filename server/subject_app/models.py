@@ -30,7 +30,7 @@ class Subject(models.Model):
 
     professor = models.CharField(
         max_length=100,
-        default="Mr. Cahan",
+        default="Professor Cahan",
         validators=[validate_professor_name]
     )
 

@@ -16,6 +16,21 @@ class AllSubjects(APIView):
 
         # Return the serialized data
         return Response(serializer.data)
+    
+    def post(self, request):
+        number = 1
+
+        while Subject.objects.filter(
+         subject_name=f"Subject {number}"
+        ).exists():
+            number += 1
+
+        subject = Subject.objects.create(
+            subject_name=f"Subject {number}"
+        )
+
+        serializer = SubjectSerializer(subject)
+        return Response(serializer.data, status=201)
 
 class ASubject(APIView):
 
@@ -31,5 +46,23 @@ class ASubject(APIView):
 
         # Return the subject's data
         return Response(serializer.data)
+    
+    def patch(self, request, subject_name):
+        subject = get_object_or_404(
+            Subject, subject_name__iexact=subject_name
+        )
+        serializer = SubjectSerializer(
+            subject, data=request.data, partial=True
+        )
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data)
+
+    def delete(self, request, subject_name):
+        subject = get_object_or_404(
+            Subject, subject_name__iexact=subject_name
+        )
+        subject.delete()
+        return Response(status=204)
 
 # Create your views here.
