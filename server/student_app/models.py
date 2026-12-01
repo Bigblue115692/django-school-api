@@ -75,7 +75,7 @@ class Student(models.Model):
              "This students class schedule is full!"
         )
 
-    self.subjects.add(subject_id)
+        self.subjects.add(subject_id)
 
 
     # Remove a subject from the student's schedule
@@ -85,7 +85,7 @@ class Student(models.Model):
                 "This students class schedule is empty!"
             )
 
-    self.subjects.remove(subject_id)
+        self.subjects.remove(subject_id)
 
     # Returns student information as a string
     def __str__(self):
